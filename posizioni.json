@@ -1,5 +1,10 @@
 {
  "aggiornato": "2026-11-21",
- "nota": "Wallet tutto in TAO: nessuna posizione da sorvegliare. Gli avvisi lanci (tao-lanci) restano attivi.",
- "posizioni": {}
+ "nota": "Nucleo: Vanta. Aggiornato da Claude a ogni screenshot del wallet.",
+ "posizioni": {
+  "8": {
+   "nome": "SN8 Vanta",
+   "stop": 0.032
+  }
+ }
 }
