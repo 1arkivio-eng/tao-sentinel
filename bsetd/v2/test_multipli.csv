@@ -1,0 +1,16 @@
+,p_vs_universo,p_holm_vs_universo,p_vs_mom30,p_holm_vs_mom30
+30:H1_forza_relativa,0.4755,1.0,0.564,1
+30:H2_compressione,0.369,1.0,0.494,1
+30:H3_cusum_flussi,0.0355,0.5325,0.17,1
+30:H4_bocpd_flussi,0.14,1.0,0.2115,1
+30:H5_combinato,0.3955,1.0,0.6065,1
+7:H1_forza_relativa,0.4285,1.0,0.326,1
+7:H2_compressione,0.6575,1.0,0.6735,1
+7:H3_cusum_flussi,0.037,0.5325,0.196,1
+7:H4_bocpd_flussi,0.219,1.0,0.3245,1
+7:H5_combinato,0.247,1.0,0.2755,1
+90:H1_forza_relativa,0.978,1.0,0.966,1
+90:H2_compressione,0.5735,1.0,0.3245,1
+90:H3_cusum_flussi,0.781,1.0,0.7075,1
+90:H4_bocpd_flussi,0.8055,1.0,0.626,1
+90:H5_combinato,0.942,1.0,0.736,1

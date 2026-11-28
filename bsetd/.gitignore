@@ -3,3 +3,4 @@ data/oos_*.csv
 .venv/
 __pycache__/
 *.log
+v2/pannello2.csv.gz
