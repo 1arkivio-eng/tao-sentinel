@@ -1,0 +1,5 @@
+data/git/
+data/oos_*.csv
+.venv/
+__pycache__/
+*.log

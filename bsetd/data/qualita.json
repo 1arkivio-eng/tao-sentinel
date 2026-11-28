@@ -1,0 +1,51 @@
+{
+ "dati": {
+  "giorni": 400,
+  "dal": "2025-10-25",
+  "al": "2026-11-28",
+  "asset": 195,
+  "asset_cancellati_o_riusati": 67,
+  "giorni_mancanti_nel_calendario": 0,
+  "salti_prezzo_oltre_x5_in_un_giorno": 12,
+  "righe_attive_senza_prezzo": 0,
+  "etichette_7g_perse_per_cancellazione": 458,
+  "confronto_taosis_mediana_scarto": 0.0073833304507371356,
+  "confronto_taosis_oltre_10pct": 8
+ },
+ "robustezza_7": {
+  "giorni_test": 303,
+  "AUC_finestre_media": 0.6069043167227349,
+  "AUC_finestre_min": 0.5159606927172107,
+  "AUC_finestre_sopra_0.5": "22/22",
+  "extra_rend_top5_vs_universo": -0.000802894721145622,
+  "IC95": [
+   -0.0221950267098168,
+   0.022001897891324486
+  ],
+  "AUC_con_etichette_mescolate": 0.5766992797292632
+ },
+ "robustezza_30": {
+  "giorni_test": 280,
+  "AUC_finestre_media": 0.556004591711434,
+  "AUC_finestre_min": 0.4457264957264958,
+  "AUC_finestre_sopra_0.5": "15/20",
+  "extra_rend_top5_vs_universo": 0.04412718474043891,
+  "IC95": [
+   -0.012008448450470154,
+   0.09108434677114674
+  ],
+  "AUC_con_etichette_mescolate": 0.6004870955457897
+ },
+ "robustezza_90": {
+  "giorni_test": 40,
+  "AUC_finestre_media": 0.4241368990584094,
+  "AUC_finestre_min": 0.4020501901548021,
+  "AUC_finestre_sopra_0.5": "0/3",
+  "extra_rend_top5_vs_universo": 0.012744362707098379,
+  "IC95": [
+   0.012744362707098379,
+   0.012744362707098379
+  ],
+  "AUC_con_etichette_mescolate": 0.4864749360319539
+ }
+}

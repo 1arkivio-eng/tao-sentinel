@@ -1,0 +1,37 @@
+name: bsetd-giornaliero
+on:
+  schedule:
+    - cron: "20 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bsetd
+  cancel-in-progress: false
+jobs:
+  aggiorna:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: bsetd
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Dipendenze
+        run: pip install -q -r requirements.txt
+      - name: Dati on-chain, modelli, classifica, rapporto (solo lettura)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          LINK_RAPPORTO: https://raw.githack.com/${{ github.repository }}/main/bsetd/rapporto.html
+          GIORNI: "400"
+        run: python giornaliero.py || echo "giro non completato"
+      - name: Salva risultati
+        run: |
+          git config user.name "bsetd"
+          git config user.email "actions@users.noreply.github.com"
+          git add data rapporto.html
+          git commit -qm "BSETD aggiornamento $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
