@@ -11,7 +11,7 @@ concurrency:
 jobs:
   aggiorna:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 150
     defaults:
       run:
         working-directory: bsetd
@@ -22,6 +22,10 @@ jobs:
           python-version: "3.12"
       - name: Dipendenze
         run: pip install -q -r requirements.txt
+      - name: Fotografia on-chain di oggi e forward test H3 (prima di tutto il resto)
+        run: |
+          python -c "import raccolta; raccolta.main(400)" || echo "raccolta non completata"
+          python v21/forward.py || echo "forward non registrato"
       - name: Dati on-chain, modelli, classifica, rapporto (solo lettura)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -34,7 +38,6 @@ jobs:
           python v2/rapporto2.py || echo "rapporto 2.0 non completato"
       - name: BSETD 2.1 – forward test H3 congelato (registro solo in aggiunta) e rapporto
         run: |
-          python v21/forward.py || echo "forward non registrato"
           python v21/rapporto21.py || echo "rapporto 2.1 non completato"
       - name: Salva risultati
         run: |
