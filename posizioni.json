@@ -1,14 +1,11 @@
 {
- "aggiornato": "2026-11-21",
- "nota": "Nucleo: Vanta. Aggiornato da Claude a ogni screenshot del wallet.",
+ "aggiornato": "2026-11-28",
+ "nota": "Wallet: TAO liberi + SN25 UR.",
  "posizioni": {
-  "8": {
-   "nome": "SN8 Vanta",
-   "stop": 0.032
-  },
-  "51": {
-   "nome": "SN51 Lium",
-   "stop": 0.107
+  "25": {
+   "nome": "SN25 UR",
+   "stop": 0.0038,
+   "movimento": 0.06
   }
  }
 }
