@@ -26,6 +26,11 @@ jobs:
         run: |
           python -c "import raccolta; raccolta.main(400)" || echo "raccolta non completata"
           python v21/forward.py || echo "forward non registrato"
+          git config user.name "bsetd"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/storico.csv v21/forward
+          git commit -qm "BSETD forward test $(date -u +%F)" || true
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
       - name: Dati on-chain, modelli, classifica, rapporto (solo lettura)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
