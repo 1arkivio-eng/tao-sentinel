@@ -4,6 +4,7 @@ import numpy as np, pandas as pd
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(D)
 F = os.path.join(D, "forward")
 COSTO, MIN_GIORNI = 0.01, 90
+SCADENZA = {7: pd.Timestamp("2027-03-05"), 30: pd.Timestamp("2027-03-28")}
 STRAT = ["H3_top5", "H3_top10", "momentum30_top5", "casuale_top5"]
 
 
@@ -22,6 +23,42 @@ def esiti(h):
         df["r"] = np.where(df["stato"] == "maturo", df["prezzo_esito"] / df["prezzo_esecuzione"] - 1, np.nan)
         return df
     return calcola(seg), calcola(uni)
+
+
+def usd(seg, h):
+    live = pd.read_csv(os.path.join(F, "prezzi_live.csv"), parse_dates=["data"])
+    px = live.groupby("data")["tao_usd"].first()
+    a = seg["data_segnale"].map(px); b = (seg["data_segnale"] + pd.Timedelta(days=h)).map(px)
+    return (1 + seg["r"]) * (b / a) - 1
+
+
+def slippage(seg, capitale_eur):
+    live = pd.read_csv(os.path.join(F, "prezzi_live.csv"), parse_dates=["data"])
+    eur = live.groupby("data")["tao_eur"].first() if "tao_eur" in live else pd.Series(dtype=float)
+    tao_eur = seg["data_segnale"].map(eur).fillna(seg["data_segnale"].map(live.groupby("data")["tao_usd"].first()))
+    tao_pos = capitale_eur / tao_eur / 5
+    return 2 * tao_pos / seg["pool"] + 0.002     # andata e ritorno: impatto x/riserva per lato + 0,1% commissioni per lato
+
+
+def neff(x, h):
+    x = pd.Series(x).dropna().values
+    T = len(x)
+    if T < 10: return np.nan, np.nan
+    x = x - x.mean()
+    ac = [np.dot(x[:-k], x[k:]) / np.dot(x, x) for k in range(1, min(h, T - 1) + 1)]
+    n_eff = T / max(1, 1 + 2 * sum(ac))
+    g0 = np.dot(x, x) / T
+    nw = g0 + 2 * sum((1 - k / (h + 1)) * np.dot(x[:-k], x[k:]) / T for k in range(1, min(h, T - 1) + 1))
+    return float(n_eff), float(np.sqrt(max(nw, 0) / T))
+
+
+def caratteristiche(seg, strat):
+    d = seg[seg["strategia"] == strat]
+    freq = d.groupby("netuid").size(); quote = freq / freq.sum()
+    sets = d.groupby("data_segnale")["netuid"].apply(set); g = sorted(sets.index)
+    ingressi = np.mean([len(sets[b] - sets[a]) for a, b in zip(g[:-1], g[1:])]) if len(g) > 1 else np.nan
+    return {"HHI_frequenza": float((quote ** 2).sum()), "subnet_distinte": int(freq.size), "ingressi_al_giorno": ingressi,
+            "pool_mediano": float(d["pool"].median())}
 
 
 def bootstrap(x, h, B=2000, seed=0):
@@ -44,7 +81,13 @@ def valuta(h):
         lo, hi = bootstrap(ex.values, h)
         nonover = g.iloc[::h] - COSTO
         eq = (1 + nonover.fillna(0)).cumprod()
-        out[s] = {"giorni_maturi": len(g), "rend_medio": g.mean(), "extra_vs_universo": ex.mean(), "IC95_basso": lo, "IC95_alto": hi,
+        dd = seg[(seg["strategia"] == s) & (seg["stato"] == "maturo")].copy()
+        g_usd = usd(dd, h).groupby(dd["data_segnale"]).mean()
+        ne, se_nw = neff(ex.values, h)
+        slip = {c: (g - slippage(dd, c).groupby(dd["data_segnale"]).mean() - um.reindex(g.index)).mean() for c in (500, 2000, 5000)}
+        out[s] = {"giorni_maturi": len(g), "rend_medio": g.mean(), "rend_medio_USD": g_usd.mean(),
+                  "N_eff": ne, "errore_std_NeweyWest": se_nw,
+                  "extra_dopo_slippage_500EUR": slip[500], "extra_dopo_slippage_2000EUR": slip[2000], "extra_dopo_slippage_5000EUR": slip[5000], "extra_vs_universo": ex.mean(), "IC95_basso": lo, "IC95_alto": hi,
                   "extra_netto_costi": ex.mean() - COSTO if len(ex) else np.nan, "falsi_segnali": (d["r"] < 0).mean(),
                   "crolli_20": (d["r"] < -0.2).mean(), "drawdown_max": float((eq / eq.cummax() - 1).min()) if len(eq) else np.nan,
                   "p10_rend": d["r"].quantile(0.1), "mediana_rend": d["r"].median(), "p90_rend": d["r"].quantile(0.9),
@@ -53,8 +96,8 @@ def valuta(h):
 
 
 def criteri(h3, seg, uni, gior, um, h, mc):
-    if h3["giorni_maturi"] < MIN_GIORNI:
-        return {k: f"in attesa ({h3['giorni_maturi']}/{MIN_GIORNI} giorni maturi)" for k in range(1, 8)}
+    if pd.Timestamp(dt.date.today()) < SCADENZA[h] or h3["giorni_maturi"] < MIN_GIORNI:
+        return {k: f"valutazione il {SCADENZA[h].date()} ({h3['giorni_maturi']}/{MIN_GIORNI} giorni maturi)" for k in range(1, 8)}
     c = {}
     ex = (gior["H3_top5"] - um.reindex(gior["H3_top5"].index)).dropna()
     c[1] = "OK" if mc is not None and ex.mean() > mc else "NO"
@@ -85,6 +128,29 @@ def mc_soglia(seg, uni, h, S=5000, p_tieni=0.71):
     return float(np.percentile(mc_markov(x, p_tieni, S=S), 95))
 
 
+def mc_abbinato(seg, uni, h, S=2000, p_tieni=0.71, seed=11):
+    """Casuale che sostituisce ogni scelta di H3 con una subnet della stessa fascia (terzili di pool e di anzianità del giorno)."""
+    u = uni[uni["stato"] == "maturo"].copy()
+    d3 = seg[(seg["strategia"] == "H3_top5") & (seg["stato"] == "maturo")]
+    giorni = sorted(set(u["data_segnale"]) & set(d3["data_segnale"]))
+    if len(giorni) < MIN_GIORNI: return None
+    reg0 = pd.read_csv(os.path.join(F, "prezzi_live.csv")).groupby("netuid")["reg"].first()
+    rng = np.random.default_rng(seed); ex = np.zeros((S, len(giorni))); prec = None
+    for j, gg in enumerate(giorni):
+        x = u[u["data_segnale"] == gg].copy()
+        x["fp"] = pd.qcut(x["pool"].rank(method="first"), 3, labels=False)
+        x["fa"] = pd.qcut(x["registrazione"].rank(method="first"), 3, labels=False)
+        st = x.groupby(["fp", "fa"]).indices
+        scelte = d3[d3["data_segnale"] == gg].merge(x[["netuid", "fp", "fa"]], on="netuid", how="left").dropna(subset=["fp"])
+        r = x["r"].values; tot = np.zeros(S); n = 0
+        for _, c in scelte.iterrows():
+            pool_idx = st.get((c["fp"], c["fa"]))
+            if pool_idx is None or len(pool_idx) == 0: continue
+            tot += r[pool_idx[rng.integers(0, len(pool_idx), S)]]; n += 1
+        ex[:, j] = tot / max(n, 1) - r.mean()
+    return float(np.percentile(ex.mean(axis=1), 95))
+
+
 def tab(df, titolo, nota=""):
     c = list(df.columns)
     r = "".join("<tr>" + "".join(f"<td>{html.escape(str(v))}</td>" for v in row) + "</tr>" for row in df.itertuples(index=False))
@@ -94,7 +160,9 @@ def tab(df, titolo, nota=""):
 def main():
     H = ["<html><head><meta charset='utf-8'><title>BSETD 2.1</title><style>body{font-family:sans-serif;margin:16px;background:#111;color:#ddd}"
          "table{border-collapse:collapse;font-size:13px;margin-bottom:18px}td,th{border:1px solid #444;padding:3px 6px}th{background:#222}"
-         ".v{background:#402;padding:10px;border-radius:6px}</style></head><body><h1>BSETD 2.1 – audit del casuale e forward test H3</h1>"]
+         ".v{background:#402;padding:10px;border-radius:6px}</style></head><body><h1>BSETD 2.1 – audit del casuale e forward test H3</h1>"
+         "<p class='v'>Date di verdetto fissate: 7 giorni il 5-3-2027, 30 giorni il 28-3-2027. Prima di allora i dati sono solo osservati, "
+         "nessun criterio viene valutato e H3 non viene modificato. 90 giorni di segnali NON sono 90 osservazioni indipendenti: vedi N_eff.</p>"]
     a = json.load(open(os.path.join(D, "audit_casuale.json")))
     m = json.load(open(os.path.join(D, "audit_markov.json")))
     p = json.load(open(os.path.join(D, "audit_persistente.json")))
@@ -121,12 +189,17 @@ def main():
             H.append("<p>Forward test non ancora avviato.</p>"); continue
         t = pd.DataFrame(out).T
         for col in t.columns:
-            if col not in ("giorni_maturi", "cancellate"):
+            if col not in ("giorni_maturi", "cancellate", "N_eff"):
                 t[col] = pd.to_numeric(t[col], errors="coerce").map(lambda v: "" if pd.isna(v) else f"{v*100:+.2f}%")
         H.append(tab(t.reset_index().rename(columns={"index": "strategia"}), f"Forward test – rendimenti a {h} giorni dal prezzo di esecuzione",
                      f"Segnali registrati dal {seg['data_segnale'].min().date()}; giorni con rendimento maturo: {out['H3_top5']['giorni_maturi']}. "
                      "Benchmark TAO = 0 (rendimenti in TAO)."))
         mc = mc_soglia(seg, uni, h)
+        car = pd.DataFrame({k: caratteristiche(seg, k) for k in STRAT}).T.round(3)
+        H.append(tab(car.reset_index().rename(columns={"index": "strategia"}), "Caratteristiche delle selezioni (per il confronto con i casuali)"))
+        mca = mc_abbinato(seg, uni, h)
+        if mca is not None:
+            H.append(f"<p>Casuale abbinato (stessa fascia di liquidità e anzianità, stessa rotazione): 95° percentile = {mca*100:+.2f}%.</p>")
         c = criteri(out["H3_top5"], seg, uni, gior, um, h, mc)
         nomi = {1: "supera il casuale (stessa rotazione)", 2: "supera il momentum 30g", 3: "extra netto dei costi > 0", 4: "non dipende da una subnet",
                 5: "nessun regime sotto −2%", 6: "segno uguale allo storico", 7: "IC95 sopra lo zero"}

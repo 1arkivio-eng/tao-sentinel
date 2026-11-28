@@ -60,9 +60,10 @@ def main():
     blocco, live = prezzi_live()
     u = u.merge(live, on="netuid", how="left")
     u = u[u["reg_y"] == u["reg_x"]] if "reg_y" in u else u
-    tao_usd = None
+    tao_usd = tao_eur = None
     try:
-        tao_usd = requests.get("https://api.coingecko.com/api/v3/simple/price", params={"ids": "bittensor", "vs_currencies": "usd"}, timeout=30).json()["bittensor"]["usd"]
+        q = requests.get("https://api.coingecko.com/api/v3/simple/price", params={"ids": "bittensor", "vs_currencies": "usd,eur"}, timeout=30).json()["bittensor"]
+        tao_usd, tao_eur = q.get("usd"), q.get("eur")
     except Exception:
         pass
     rng = np.random.default_rng(int(hashlib.sha256(oggi.encode()).hexdigest()[:8], 16))
@@ -80,7 +81,7 @@ def main():
     seg = pd.DataFrame(righe)
     uni = pd.DataFrame({"data_segnale": oggi, "netuid": u["netuid"], "registrazione": u["reg_x"], "prezzo_riferimento": u["prezzo"],
                         "prezzo_esecuzione": u["prezzo_live"], "pool": u["pool"], "regime_tao": u["regime_tao"]})
-    live2 = live.assign(data=oggi, timestamp_utc=ora.isoformat(timespec="seconds"), blocco=blocco, tao_usd=tao_usd)
+    live2 = live.assign(data=oggi, timestamp_utc=ora.isoformat(timespec="seconds"), blocco=blocco, tao_usd=tao_usd, tao_eur=tao_eur)
     aggiungi("segnali.csv", seg); aggiungi("universo.csv", uni); aggiungi("prezzi_live.csv", live2)
     # catena di hash: ogni riga sigilla i dati del giorno e la riga precedente (qualunque modifica successiva diventa visibile)
     prec = "0" * 64

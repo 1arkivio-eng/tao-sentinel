@@ -22,3 +22,25 @@
 
 Il p-value non è usato da solo: servono tutti e sette i criteri. Se anche uno solo manca, il verdetto resta negativo.
 Nessun parametro verrà modificato dopo aver visto i risultati; un'eventuale variante sarà una nuova ipotesi con un nuovo forward test.
+
+---
+## Aggiunta del 28-11-2026, prima di qualunque rendimento prospettico: verifiche di interpretazione (NON criteri nuovi)
+I sette criteri restano invariati. Queste verifiche servono a leggere il verdetto e sono riportate accanto ai criteri.
+
+**Date di verdetto fissate, nessun verdetto anticipato.** Il rapporto mostra i dati man mano, ma i criteri sono valutati solo alle scadenze:
+- 7 giorni: **5 marzo 2027** (90 giorni di segnali dal 28-11-2026 + 7 giorni di maturazione);
+- 30 giorni: **28 marzo 2027**.
+Gli sguardi intermedi non cambiano nulla: nessuna modifica di H3, nessuna dichiarazione anticipata.
+
+**A. Casuale abbinato.** Oltre al casuale con la stessa rotazione (criterio 1), un secondo casuale estrae ogni subnet dalla stessa fascia di
+liquidità e di anzianità (terzili del giorno) di quella scelta da H3, mantenendo la rotazione del 71%. Si riportano anche le caratteristiche
+di H3 e dei casuali: concentrazione della frequenza di selezione (HHI), permanenza media, ingressi e uscite al giorno.
+
+**B. TAO e USD.** I rendimenti sono riportati in TAO (obiettivo del test) e in USD (prezzo TAO registrato al segnale e all'esito).
+
+**C. Liquidabilità.** Slippage di un pool a prodotto costante (andata e ritorno ≈ 2 × importo / riserva TAO del pool), più lo 0,1% di
+commissioni per lato, per capitali di 500, 2.000 e 5.000 € divisi in 5 posizioni uguali (TAO/EUR registrato al segnale).
+
+**D. Incertezza corretta per la dipendenza temporale.** Per la serie giornaliera dell'extra: errore standard di Newey-West (ritardi = h)
+e numero effettivo di osservazioni indipendenti, N_eff = T / (1 + 2 Σ autocorrelazioni). I 90 giorni di segnali non sono 90 osservazioni
+indipendenti: a 30 giorni N_eff sarà dell'ordine di 3–6.
