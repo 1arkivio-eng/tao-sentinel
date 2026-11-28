@@ -1,0 +1,84 @@
+{
+ "7": {
+  "controlli": {
+   "1_stesso_universo": {
+    "righe_H3": 47722,
+    "righe_casuale_2.0": 47722,
+    "identico": true
+   },
+   "2_stessi_giorni": {
+    "giorni_H3": 393,
+    "giorni_casuale": 393,
+    "identici": true
+   },
+   "3_pesi": "uguali (media semplice delle 5) in entrambi",
+   "4_cancellate": "in entrambi le righe con rendimento futuro mancante sono escluse prima della selezione (stessa funzione universo)",
+   "5_media_casuale_vs_universo_2.0": {
+    "extra_medio": -0.0015070207700090678,
+    "differenza_universi_H3_vs_casuale": 0.0
+   },
+   "7_extra_ricalcolato_indipendente": -0.001507020770009067,
+   "7_peso_dei_maggiori_contributi_casuale42": {
+    "117": 4.08,
+    "24": 2.4,
+    "29": 2.31
+   }
+  },
+  "MC_simulazioni": 10000,
+  "MC_extra_media": -1.1382979960091938e-06,
+  "MC_extra_mediana": -0.00013726816638065168,
+  "MC_extra_dev_std": 0.0035832721480071345,
+  "MC_IC95": [
+   -0.006696303789888683,
+   0.00748384013642605
+  ],
+  "MC_rend_medio_portafoglio": 0.0005174264990164568,
+  "casuale_2.0_seme42_extra": -0.0015070207700090678,
+  "percentile_seme42_nella_distribuzione": 0.3466,
+  "H3_extra": 0.010195387081040948,
+  "percentile_H3": 0.9942,
+  "prob_casuale_maggiore_uguale_H3": 0.0058,
+  "6_copertura_bootstrap_quota_p<0.05_su_1000_casuali": 0.043
+ },
+ "30": {
+  "controlli": {
+   "1_stesso_universo": {
+    "righe_H3": 43685,
+    "righe_casuale_2.0": 43685,
+    "identico": true
+   },
+   "2_stessi_giorni": {
+    "giorni_H3": 370,
+    "giorni_casuale": 370,
+    "identici": true
+   },
+   "3_pesi": "uguali (media semplice delle 5) in entrambi",
+   "4_cancellate": "in entrambi le righe con rendimento futuro mancante sono escluse prima della selezione (stessa funzione universo)",
+   "5_media_casuale_vs_universo_2.0": {
+    "extra_medio": 0.019471147535609773,
+    "differenza_universi_H3_vs_casuale": 0.0
+   },
+   "7_extra_ricalcolato_indipendente": 0.019471147535609776,
+   "7_peso_dei_maggiori_contributi_casuale42": {
+    "24": 12.21,
+    "118": 10.8,
+    "53": 8.36
+   }
+  },
+  "MC_simulazioni": 10000,
+  "MC_extra_media": 4.407464795352212e-06,
+  "MC_extra_mediana": -0.0002065724853777145,
+  "MC_extra_dev_std": 0.007850585681286278,
+  "MC_IC95": [
+   -0.015116357200346322,
+   0.015986951152758288
+  ],
+  "MC_rend_medio_portafoglio": 0.01318006367005559,
+  "casuale_2.0_seme42_extra": 0.019471147535609773,
+  "percentile_seme42_nella_distribuzione": 0.9917,
+  "H3_extra": 0.03680592110316238,
+  "percentile_H3": 1.0,
+  "prob_casuale_maggiore_uguale_H3": 0.0,
+  "6_copertura_bootstrap_quota_p<0.05_su_1000_casuali": 0.065
+ }
+}

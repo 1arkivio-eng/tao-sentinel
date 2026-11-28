@@ -4,3 +4,4 @@ data/oos_*.csv
 __pycache__/
 *.log
 v2/pannello2.csv.gz
+v21/**/__pycache__/

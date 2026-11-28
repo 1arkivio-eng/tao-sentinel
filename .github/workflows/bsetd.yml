@@ -32,10 +32,14 @@ jobs:
         run: |
           if [ "$(date -u +%u)" = "1" ]; then python v2/valuta.py || echo "valutazione non completata"; fi
           python v2/rapporto2.py || echo "rapporto 2.0 non completato"
+      - name: BSETD 2.1 – forward test H3 congelato (registro solo in aggiunta) e rapporto
+        run: |
+          python v21/forward.py || echo "forward non registrato"
+          python v21/rapporto21.py || echo "rapporto 2.1 non completato"
       - name: Salva risultati
         run: |
           git config user.name "bsetd"
           git config user.email "actions@users.noreply.github.com"
-          git add data rapporto.html v2
+          git add data rapporto.html v2 v21
           git commit -qm "BSETD aggiornamento $(date -u +%F)" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
