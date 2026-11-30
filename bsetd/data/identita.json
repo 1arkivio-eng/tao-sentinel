@@ -570,10 +570,10 @@
   "descrizione": "Distributed Accelerated Neural intelligence"
  },
  "114": {
-  "nome": "SOMA",
+  "nome": "Bitts",
   "github": "https://github.com/DendriteHQ/SOMA",
-  "sito": "https://thesoma.ai",
-  "descrizione": "Context compression layer delivered through MCP infrastructure"
+  "sito": "https://bitts.io",
+  "descrizione": "Agents owned by no one, open to everyone."
  },
  "56": {
   "nome": "Gradients",
@@ -655,7 +655,7 @@
  },
  "7": {
   "nome": "Tensorader",
-  "github": "",
+  "github": "https://github.com/Tensorader/subnet",
   "sito": "https://tensorader.com",
   "descrizione": "Decentralized AI Trading Intelligence"
  },
