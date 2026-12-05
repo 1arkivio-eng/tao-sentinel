@@ -1,11 +1,11 @@
 {
- "aggiornato": "2026-11-28",
- "nota": "Wallet: TAO liberi + SN25 UR.",
+ "aggiornato": "2026-12-05",
+ "nota": "Wallet: 0,81 TAO liberi + kitani.",
  "posizioni": {
-  "25": {
-   "nome": "SN25 UR",
-   "stop": 0.0038,
-   "movimento": 0.06
+  "132": {
+   "nome": "SN132 kitani",
+   "stop": 0.0095,
+   "movimento": 0.08
   }
  }
 }
