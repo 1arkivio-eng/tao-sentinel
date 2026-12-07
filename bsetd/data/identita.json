@@ -173,6 +173,12 @@
   "sito": "https://attune.robotensor.ai",
   "descrizione": "The open frontier for adaptive robot intelligence"
  },
+ "131": {
+  "nome": "Unidroid",
+  "github": "https://github.com/Unidroid-AI/unidroid-subnet",
+  "sito": "https://unidroid.ai",
+  "descrizione": "Real and synthetic robotics datasets, plus rewarded challenges for post-training robot brains. Physical AI."
+ },
  "85": {
   "nome": "Vidaio",
   "github": "https://github.com/vidaio-subnet/vidaio-subnet",
@@ -318,10 +324,10 @@
   "descrizione": "Incentivizing breakthroughs on decades-old open mathematical conjectures"
  },
  "72": {
-  "nome": "StreetVision by NATIX",
+  "nome": "coldev",
   "github": "https://github.com/natixnetwork/streetvision-subnet",
-  "sito": "https://www.natix.network/?utm_source=bittensor",
-  "descrizione": "Powered by NATIX’s Internet of Cameras, StreetVision is advancing autonomous driving, Physical AI, and map-making."
+  "sito": "https://coldev.io",
+  "descrizione": "Collaborative development subnet"
  },
  "122": {
   "nome": "CookingTAO",
@@ -340,6 +346,12 @@
   "github": "https://github.com/orgs/Beam-Network/repositories",
   "sito": "https://b1m.ai",
   "descrizione": "Decentralized bandwidth. A global network. Powering the open internet."
+ },
+ "133": {
+  "nome": "signet",
+  "github": "https://github.com/Signtech-Lab/signet-subnet",
+  "sito": "https://signtech.ai/",
+  "descrizione": "Signet combines advanced AI and linguistic research to deliver translation with nuance, context, and clarity."
  },
  "8": {
   "nome": "Vanta",
@@ -468,10 +480,10 @@
   "descrizione": ""
  },
  "12": {
-  "nome": "Compute Horde",
+  "nome": "Horde",
   "github": "https://github.com/backend-developers-ltd/ComputeHorde/",
-  "sito": "https://computehorde.io",
-  "descrizione": "Trusted compute for bittensor validators"
+  "sito": "https://horde-ecosystem.com",
+  "descrizione": "Two products, one alpha. FactoryHorde (mechanism 1): AI software factories. ComputeHorde (mechanism 0): validation compute for other subnets."
  },
  "5": {
   "nome": "Hone",
@@ -570,7 +582,7 @@
   "descrizione": "Distributed Accelerated Neural intelligence"
  },
  "114": {
-  "nome": "Bitts",
+  "nome": "bitts.io",
   "github": "https://github.com/DendriteHQ/SOMA",
   "sito": "https://bitts.io",
   "descrizione": "Agents owned by no one, open to everyone."
@@ -578,7 +590,7 @@
  "56": {
   "nome": "Gradients",
   "github": "https://github.com/gradients-ai/G.O.D",
-  "sito": "https://www.gradients.io/",
+  "sito": "https://www.sn56.io",
   "descrizione": "Best AutoML plaftorm in the world"
  },
  "94": {
@@ -630,10 +642,10 @@
   "descrizione": "\"The RedTeam subnet by Innerworks is a decentralized platform designed to drive innovation in cybersecurity through competitive programming challenges. The subnet incentivizes miners to develop and submit code solutions to various technical challenges, with a focus on enhancing security. These solutions can be integrated into real-world products to improve their security features.\""
  },
  "78": {
-  "nome": "",
-  "github": "",
-  "sito": "",
-  "descrizione": ""
+  "nome": "Sentinel",
+  "github": "https://github.com/Ayoshiss/sentinel-subnet",
+  "sito": "https://sentinelsubnet.com",
+  "descrizione": "Confidential MCP for AI agents. Miners run MCP servers inside Intel TDX enclaves; every answer carries a hardware attestation anyone can check."
  },
  "79": {
   "nome": "MVTRX",
@@ -737,6 +749,12 @@
   "sito": "https://attelier.ai",
   "descrizione": "Decentralized Generative Video Platform"
  },
+ "84": {
+  "nome": "Soren",
+  "github": "https://github.com/sorenlabsio/soren",
+  "sito": "https://sorenlabs.io",
+  "descrizione": "Soren is an audio AI platform to train and serve models that speak naturally, create music, and understand sound."
+ },
  "33": {
   "nome": "ReadyAI",
   "github": "https://github.com/afterpartyai/bittensor-conversation-genome-project",
@@ -748,5 +766,11 @@
   "github": "https://github.com/reaxlabs/reax-subnet",
   "sito": "https://reax.co/",
   "descrizione": "Verified decision-model inference on Bittensor."
+ },
+ "132": {
+  "nome": "kitani",
+  "github": "https://github.com/kitani-inc/kitani-subnet",
+  "sito": "https://kitani.ai/",
+  "descrizione": "Uncensored language models for kitani.ai"
  }
 }
