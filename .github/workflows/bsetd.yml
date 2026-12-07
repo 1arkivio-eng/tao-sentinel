@@ -26,9 +26,10 @@ jobs:
         run: |
           python -c "import raccolta; raccolta.main(400)" || echo "raccolta non completata"
           python v21/forward.py || echo "forward non registrato"
+          python rapido/h7.py || echo "H7 non eseguito"
           git config user.name "bsetd"
           git config user.email "actions@users.noreply.github.com"
-          git add data/storico.csv v21/forward
+          git add data/storico.csv v21/forward rapido
           git commit -qm "BSETD forward test $(date -u +%F)" || true
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
       - name: Dati on-chain, modelli, classifica, rapporto (solo lettura)
@@ -48,6 +49,6 @@ jobs:
         run: |
           git config user.name "bsetd"
           git config user.email "actions@users.noreply.github.com"
-          git add data rapporto.html v2 v21
+          git add data rapporto.html v2 v21 rapido
           git commit -qm "BSETD aggiornamento $(date -u +%F)" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
