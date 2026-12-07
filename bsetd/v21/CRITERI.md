@@ -44,3 +44,10 @@ commissioni per lato, per capitali di 500, 2.000 e 5.000 € divisi in 5 posizio
 **D. Incertezza corretta per la dipendenza temporale.** Per la serie giornaliera dell'extra: errore standard di Newey-West (ritardi = h)
 e numero effettivo di osservazioni indipendenti, N_eff = T / (1 + 2 Σ autocorrelazioni). I 90 giorni di segnali non sono 90 osservazioni
 indipendenti: a 30 giorni N_eff sarà dell'ordine di 3–6.
+
+---
+## Aggiunta del 7-12-2026: H8, premio delle subnet piccole (nuova ipotesi, registrata prima dei dati prospettici)
+Registro: `bsetd/rapido/registro_h8.csv`. Valutazione con gli stessi sette criteri e la stessa data di verdetto a 30 giorni (28-3-2027),
+partendo dal primo giorno registrato. Storico (in campione): quintile più piccolo − più grande +6,6% a 30 giorni, IC95 da −4,6% a +16,1%.
+Il premio giornaliero dello studio esterno (0,5–1% al giorno) NON è stato replicato sui dati storici (+0,05% al giorno).
+Le ipotesi in forward test diventano tre (H3, H7, H8): al verdetto si applica la correzione per test multipli tra le tre.

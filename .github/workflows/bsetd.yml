@@ -27,6 +27,7 @@ jobs:
           python -c "import raccolta; raccolta.main(400)" || echo "raccolta non completata"
           python v21/forward.py || echo "forward non registrato"
           python rapido/h7.py || echo "H7 non eseguito"
+          python rapido/h8.py || echo "H8 non eseguito"
           git config user.name "bsetd"
           git config user.email "actions@users.noreply.github.com"
           git add data/storico.csv v21/forward rapido
