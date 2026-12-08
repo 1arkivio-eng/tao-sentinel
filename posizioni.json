@@ -1,15 +1,10 @@
 {
- "aggiornato": "2026-12-05 sera",
- "nota": "Wallet: 0,55 TAO liberi + kitani 0,15 + Attune 0,15.",
+ "aggiornato": "2026-12-08",
+ "nota": "Wallet: TAO liberi + Attune. Kitani venduta (wallet a 0,819).",
  "posizioni": {
-  "132": {
-   "nome": "SN132 kitani",
-   "stop": 0.0095,
-   "movimento": 0.08
-  },
   "58": {
    "nome": "SN58 Attune",
-   "stop": 0.008,
+   "stop": 0.0077,
    "obiettivo": 0.0125,
    "azione": "vendi metà, il resto con stop -35% dal massimo",
    "movimento": 0.06
