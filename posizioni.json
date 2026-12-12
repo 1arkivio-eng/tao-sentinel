@@ -1,13 +1,5 @@
 {
- "aggiornato": "2026-12-12",
- "nota": "Wallet ~0,87 TAO: TAO liberi + Attune (aggiunti 0,10 a ~0,0101).",
- "posizioni": {
-  "58": {
-   "nome": "SN58 Attune",
-   "stop": 0.0096,
-   "obiettivo": 0.0125,
-   "azione": "vendi metà, il resto con stop -30% dal massimo",
-   "movimento": 0.06
-  }
- }
+ "aggiornato": "2026-12-13",
+ "nota": "Wallet tutto in TAO (~0,77): nessuna posizione da sorvegliare. Lanci, H7 e forward test restano attivi.",
+ "posizioni": {}
 }
