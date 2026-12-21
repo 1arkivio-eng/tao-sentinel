@@ -53,6 +53,12 @@
   "sito": "https://chronollm.crunchdao.com/",
   "descrizione": "Competitive training of chronologically consistent Large Language Models"
  },
+ "141": {
+  "nome": "TensorArx",
+  "github": "",
+  "sito": "",
+  "descrizione": "Decentralized AI model preservation and distribution subnet built on Bittensor. Its mission is to ensure the long-term availability, integrity and accessibility of open-weight AI models through a resilient, peer-to-peer storage network."
+ },
  "117": {
   "nome": "everyframe.studio",
   "github": "https://github.com/everyframe-studios/everyframe-miner",
@@ -221,6 +227,12 @@
   "sito": "https://network.cortex.foundation",
   "descrizione": "The open alternative to frontier AI | Efficient autonomous research"
  },
+ "134": {
+  "nome": "Chain Insights",
+  "github": "",
+  "sito": "https://chain-insights.ai",
+  "descrizione": "Investigation infrastructure for agents and analysts"
+ },
  "41": {
   "nome": "Almanac",
   "github": "https://github.com/corvxai/almanac",
@@ -256,6 +268,12 @@
   "github": "https://github.com/verathos-ai/verathos",
   "sito": "https://verathos.ai",
   "descrizione": "Verified AI inference and training subnet."
+ },
+ "130": {
+  "nome": "Atlas",
+  "github": "https://github.com/atlas-compute/atlas-compute",
+  "sito": "https://atlasbox.cloud",
+  "descrizione": "Dedicated-core CPU servers on vetted physical hardware."
  },
  "63": {
   "nome": "Enigma",
@@ -294,10 +312,10 @@
   "descrizione": "Predictive intelligence for financial markets and beyond"
  },
  "86": {
-  "nome": "OnSale",
-  "github": "",
-  "sito": "",
-  "descrizione": "Reach out @SteveJYY on Telegram for subnet sale."
+  "nome": "RacksDock",
+  "github": "https://github.com/Racksdock",
+  "sito": "https://racksdock.com",
+  "descrizione": "Decentralized AI cloud: dedicated NVIDIA B300 GPU servers from independent providers, verified by the network."
  },
  "24": {
   "nome": "ms.computer",
@@ -340,6 +358,12 @@
   "github": "https://github.com/HeraldMedia/herald",
   "sito": "https://www.heraldmedia.ai",
   "descrizione": "Incentivising Mainstream Media via PR Firms"
+ },
+ "135": {
+  "nome": "Layer 1",
+  "github": "https://github.com/layer1compute/layer1",
+  "sito": "https://layer1compute.com",
+  "descrizione": "The physical layer of Bittensor"
  },
  "105": {
   "nome": "Beam",
@@ -390,10 +414,10 @@
   "descrizione": "Inference optimization"
  },
  "118": {
-  "nome": "Ditto",
+  "nome": "HeyDitto",
   "github": "https://github.com/orgs/ditto-assistant/repositories",
   "sito": "https://heyditto.ai",
-  "descrizione": "Open-Source Claude Cowork"
+  "descrizione": "One agent that runs everything."
  },
  "57": {
   "nome": "Roa",
@@ -424,6 +448,12 @@
   "github": "https://github.com/rec4ll-main",
   "sito": "https://rec4ll.com/",
   "descrizione": "Recall is a decentralized RAG and memory API on Bittensor. Miners serve embeddings, reranking, vector search and LLM generation. The Recall API checks their work with continuous verified probes and real customer traffic, and validators set weights from those scores. Developers get encrypted vector databases, search and a free memory MCP for AI coding apps through one simple API."
+ },
+ "139": {
+  "nome": "Tisney",
+  "github": "",
+  "sito": "",
+  "descrizione": "Decentralized AI network where developers build agents that turn human imagination into finished creative products, starting with personalized books & videos."
  },
  "74": {
   "nome": "Gittensor",
@@ -460,6 +490,12 @@
   "github": "https://github.com/thenervelab/thebrain",
   "sito": "https://hippius.com/",
   "descrizione": "Blockchain-backed cloud: storage, VMs, and apps with unmatched transparency, trust, and power."
+ },
+ "137": {
+  "nome": "Prexon AI",
+  "github": "https://github.com/prexon-ai/prexon-subnet",
+  "sito": "https://prexonai.com",
+  "descrizione": "A Bittensor subnet for training and evaluating draft heads for speculative decoding."
  },
  "108": {
   "nome": "ChipForge",
@@ -756,8 +792,8 @@
   "descrizione": "Soren is an audio AI platform to train and serve models that speak naturally, create music, and understand sound."
  },
  "33": {
-  "nome": "ReadyAI",
-  "github": "https://github.com/afterpartyai/bittensor-conversation-genome-project",
+  "nome": "SN33",
+  "github": "",
   "sito": "",
   "descrizione": ""
  },
@@ -772,5 +808,11 @@
   "github": "https://github.com/kitani-inc/kitani-subnet",
   "sito": "https://kitani.ai/",
   "descrizione": "Uncensored language models for kitani.ai"
+ },
+ "136": {
+  "nome": "Livedreams",
+  "github": "",
+  "sito": "https://livedreams.ai",
+  "descrizione": "Decentralized AI compute and models for Livedreams, an 18+ AI studio: NSFW image and video generation, AI companions and real-time avatars. Miners build and serve the models; real product demand."
  }
 }
